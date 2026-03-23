@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeuroFlow Grid | Traffic Flow Prediction</title>
+    <meta
+      name="description"
+      content="Static deep-learning dashboard concept for traffic flow prediction in smart cities."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&family=Archivo+Black&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="aura aura-left"></div>
+    <div class="aura aura-right"></div>
+
+    <header class="site-header">
+      <div class="brand">NEUROFLOW GRID</div>
+      <nav>
+        <a href="#overview">Overview</a>
+        <a href="#corridors">Corridors</a>
+        <a href="#stack">Model Stack</a>
+        <a href="#lab">Forecast Lab</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="overview" class="hero reveal">
+        <div class="hero-copy">
+          <p class="eyebrow">CITY-SCALE DEEP LEARNING</p>
+          <h1>Traffic Flow Prediction, Reimagined</h1>
+          <p>
+            Forecast congestion before it forms. This static concept combines a
+            sequence model, uncertainty estimates, and corridor risk scoring to
+            support adaptive urban mobility decisions.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#lab">Run Live Forecast</a>
+            <a class="btn btn-muted" href="#stack">See Model Stack</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <h2>Now Streaming</h2>
+          <ul>
+            <li><span>Input cadence</span><strong>5 min</strong></li>
+            <li><span>Prediction horizon</span><strong>60 min</strong></li>
+            <li><span>Inference latency</span><strong>86 ms</strong></li>
+            <li><span>Average MAPE</span><strong>6.4%</strong></li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="corridors" class="corridors reveal">
+        <div class="section-title">
+          <h2>Corridor Pulse Board</h2>
+          <p>Quick glance at predicted load and risk across key city corridors.</p>
+        </div>
+        <div class="corridor-grid" id="corridorGrid">
+          <article class="corridor-card" data-base="345">
+            <h3>Central Ring</h3>
+            <p>Predicted flow: <strong class="corridor-flow">345</strong></p>
+            <p>Risk level: <strong class="corridor-risk">Moderate</strong></p>
+            <div class="meter"><span style="width: 58%"></span></div>
+          </article>
+          <article class="corridor-card" data-base="412">
+            <h3>Airport Link</h3>
+            <p>Predicted flow: <strong class="corridor-flow">412</strong></p>
+            <p>Risk level: <strong class="corridor-risk">High</strong></p>
+            <div class="meter"><span style="width: 74%"></span></div>
+          </article>
+          <article class="corridor-card" data-base="268">
+            <h3>Harbor Route</h3>
+            <p>Predicted flow: <strong class="corridor-flow">268</strong></p>
+            <p>Risk level: <strong class="corridor-risk">Stable</strong></p>
+            <div class="meter"><span style="width: 42%"></span></div>
+          </article>
+          <article class="corridor-card" data-base="389">
+            <h3>Tech Spine</h3>
+            <p>Predicted flow: <strong class="corridor-flow">389</strong></p>
+            <p>Risk level: <strong class="corridor-risk">Moderate</strong></p>
+            <div class="meter"><span style="width: 64%"></span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="stack" class="stack reveal">
+        <div class="section-title">
+          <h2>Deep Model Stack</h2>
+          <p>From sensor ingestion to decisions in four composable stages.</p>
+        </div>
+        <div class="stack-grid">
+          <article>
+            <span>01</span>
+            <h3>Sensor Fusion</h3>
+            <p>Loop counts, speed probes, weather, events, and incident feeds.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Temporal Encoding</h3>
+            <p>Lag windows, cyclic time embeddings, and corridor interactions.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>LSTM + Attention</h3>
+            <p>Sequence forecasting with focus over peak congestion windows.</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>Signal Actions</h3>
+            <p>Adaptive timing plans and proactive route advisories.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="lab" class="lab reveal">
+        <div class="section-title">
+          <h2>Forecast Lab</h2>
+          <p>
+            Tune conditions and generate a one-hour traffic forecast with confidence
+            band and risk index.
+          </p>
+        </div>
+
+        <div class="lab-layout">
+          <div class="controls">
+            <label>
+              Current vehicles / 5 min
+              <input id="vehicles" type="range" min="80" max="620" value="320" />
+              <span id="vehiclesValue">320</span>
+            </label>
+            <label>
+              Rain intensity
+              <input id="rain" type="range" min="0" max="100" value="20" />
+              <span id="rainValue">20%</span>
+            </label>
+            <label>
+              Incident impact
+              <input id="incident" type="range" min="0" max="100" value="12" />
+              <span id="incidentValue">12%</span>
+            </label>
+            <label>
+              Special event pressure
+              <input id="event" type="range" min="0" max="100" value="18" />
+              <span id="eventValue">18%</span>
+            </label>
+            <button id="runPrediction" type="button">Generate Forecast</button>
+          </div>
+
+          <div class="chart-wrap">
+            <svg id="predictionChart" viewBox="0 0 880 320" role="img" aria-label="Traffic flow forecast chart">
+              <defs>
+                <linearGradient id="flowLineGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ffb703" />
+                  <stop offset="100%" stop-color="#8ecae6" />
+                </linearGradient>
+                <linearGradient id="bandGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(142, 202, 230, 0.35)" />
+                  <stop offset="100%" stop-color="rgba(142, 202, 230, 0.04)" />
+                </linearGradient>
+              </defs>
+              <g class="grid" id="grid"></g>
+              <path id="bandPath" d=""></path>
+              <path id="linePath" d=""></path>
+              <g id="dots"></g>
+            </svg>
+            <div class="legend">
+              <span><i class="line"></i> Predicted vehicles / 5 min</span>
+              <span><i class="band"></i> Confidence band (85%)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <article>
+            <span>Peak Forecast</span>
+            <strong id="peakValue">-</strong>
+          </article>
+          <article>
+            <span>Risk Index</span>
+            <strong id="riskValue">-</strong>
+          </article>
+          <article>
+            <span>Suggested Action</span>
+            <strong id="actionValue">-</strong>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Static concept interface for deep-learning traffic flow prediction systems.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
